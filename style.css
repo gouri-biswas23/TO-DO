@@ -1,0 +1,181 @@
+/*
+ * Girly and Pink To-Do List CSS
+ * This stylesheet provides a cute, aesthetic, and professional design
+ * with a pink color palette, custom font, and left-aligned title.
+ */
+
+/* Import a cute font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;700&display=swap');
+
+/* Basic reset and font setup */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif; /* Use the new cute font */
+    background-color: #fce4ec; /* Very light pink background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    color: #4a4a4a; /* Dark gray for text */
+}
+
+/* Main container styling to create a card effect */
+.todo-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* Navbar styling for the logo and title */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    gap: 15px; 
+    margin-bottom: 20px;
+}
+
+.logo-container {
+    animation: bounce 0.8s ease-in-out;
+}
+
+.logo-container svg {
+    width: 60px;
+    height: 60px;
+    fill: #ec407a; 
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #d81b60; /* A darker pink for the header */
+    margin-bottom: 0; /* Remove bottom margin to align with logo */
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Input and button container */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center; /* Center the input group */
+    align-items: center;
+}
+        
+.input-group input {
+    /* Updated to match the max-width of the list items for better alignment */
+    width: 100%;
+    max-width: 350px; 
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: 2px solid #f8bbd0; /* Light pink border */
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #ec407a; /* Highlight border on focus */
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #d81b60;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #ad1457;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* List styling */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background-color: #fff;
+    padding: 20px; /* Increased padding */
+    margin: 0 auto 15px; /* Center tasks and add more margin */
+    /* Updated to match the max-width of the input for better alignment */
+    width: 100%; 
+    max-width: 350px;
+    border-radius: 15px; /* More rounded borders */
+    border: 2px solid #f8bbd0; /* Soft pink border */
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.delete {
+    background-color: #ef9a9a; /* Light red for the delete button */
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.delete:hover {
+    background-color: #d32f2f;
+    transform: none;
+}
+
+/* Small screen adjustments */
+@media (max-width: 600px) {
+    .todo-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group input {
+        max-width: 100%;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
